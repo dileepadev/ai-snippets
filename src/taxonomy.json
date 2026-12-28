@@ -48,7 +48,7 @@
       "id": "image-video",
       "label": "Image and video generation",
       "blurb": "Generating and editing images and video from prompts.",
-      "examples": ["OpenAI image generation", "Google Imagen and Veo", "FLUX (Black Forest Labs)", "Stability AI"]
+      "examples": ["OpenAI image generation", "Google Nano Banana and Gemini Omni", "FLUX (Black Forest Labs)", "Stability AI"]
     },
     {
       "id": "protocols",
