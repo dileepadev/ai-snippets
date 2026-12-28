@@ -5,9 +5,9 @@ product: Sentence Transformers
 description: Loading a pretrained model and encoding a list of sentences on your own machine.
 model_types: [embeddings]
 source: https://github.com/huggingface/sentence-transformers/blob/main/docs/sentence_transformer/usage/usage.rst
-verified: 2026-09-21
+verified: 2026-12-28
 packages:
-  python: sentence-transformers==6.1.0
+  python: sentence-transformers==6.3.0
 resources:
   - label: Documentation
     url: https://sbert.net

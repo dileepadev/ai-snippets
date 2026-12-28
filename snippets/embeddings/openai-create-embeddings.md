@@ -5,10 +5,10 @@ product: Embeddings API
 description: A single embeddings call, in every language the guide shows.
 model_types: [embeddings]
 source: https://developers.openai.com/api/docs/guides/embeddings
-verified: 2026-09-21
+verified: 2026-12-28
 packages:
-  python: openai==3.16.2
-  typescript: openai@7.20.0
+  python: openai==3.76.1
+  typescript: openai@7.82.1
 resources:
   - label: Embeddings guide
     url: https://developers.openai.com/api/docs/guides/embeddings
@@ -36,7 +36,7 @@ response = client.embeddings.create(
 print(response.data[0].embedding)
 ```
 
-```javascript
+```typescript
 import OpenAI from "openai";
 const openai = new OpenAI();
 
