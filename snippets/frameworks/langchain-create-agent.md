@@ -5,9 +5,9 @@ product: LangChain (Python)
 description: create_agent wiring a plain function up as a tool, with the model named as a string.
 model_types: [llm]
 source: https://docs.langchain.com/oss/python/langchain/quickstart
-verified: 2026-09-21
+verified: 2026-12-28
 packages:
-  python: langchain==1.4.2
+  python: langchain==1.7.1
 resources:
   - label: Documentation
     url: https://docs.langchain.com/oss/python/langchain/overview
@@ -29,7 +29,7 @@ def get_weather(city: str) -> str:
     return f"It's always sunny in {city}!"
 
 agent = create_agent(
-    model="openai:gpt-5.5",
+    model="openai:gpt-6.1-sol",
     tools=[get_weather],
     system_prompt="You are a helpful assistant",
 )
@@ -43,7 +43,6 @@ print(result["messages"][-1].content_blocks)
 The same agent against Anthropic, from the same page:
 
 ```python
-# pip install -qU langchain "langchain[anthropic]"
 from langchain.agents import create_agent
 
 def get_weather(city: str) -> str:
