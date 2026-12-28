@@ -7,6 +7,7 @@
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { FILE_NAME } from './rules.mjs';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const [category, name] = process.argv.slice(2);
@@ -27,6 +28,13 @@ if (!CATEGORIES.includes(category)) {
 }
 
 const file = name.endsWith('.md') ? name : `${name}.md`;
+
+// Checked before the path is built, so a name like ../../x cannot leave snippets/.
+if (!FILE_NAME.test(file)) {
+  console.error(`"${name}" is not a valid file name. Use lowercase words joined by hyphens, e.g. openai-streaming`);
+  process.exit(1);
+}
+
 const target = join(ROOT, 'snippets', category, file);
 
 if (existsSync(target)) {

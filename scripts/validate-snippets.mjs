@@ -9,6 +9,7 @@ import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import matter from 'gray-matter';
+import { FILE_NAME } from './rules.mjs';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const SNIPPETS = join(ROOT, 'snippets');
@@ -21,6 +22,8 @@ const MODEL_TYPES = taxonomy.modelTypes;
 /** Literal keys that must never be committed. Placeholders are fine. */
 const KEY_PATTERNS = [
   /\bsk-[A-Za-z0-9]{20,}/,
+  /\bsk-(proj|svcacct|admin)-[A-Za-z0-9_-]{20,}/,
+  /\bsk_[a-f0-9]{40,}/,
   /\bsk-ant-[A-Za-z0-9-]{20,}/,
   /\bAIza[0-9A-Za-z_-]{30,}/,
   /\bgsk_[A-Za-z0-9]{20,}/,
@@ -29,7 +32,11 @@ const KEY_PATTERNS = [
   /\bAKIA[0-9A-Z]{16}\b/,
 ];
 
-const PLACEHOLDER = /(YOUR|MY|EXAMPLE|PLACEHOLDER|XXXX|\.\.\.|<|\$\{|process\.env|os\.environ|getenv)/i;
+/** Words long enough that a random key will not contain one by chance. */
+const PLACEHOLDER = /(YOUR|EXAMPLE|PLACEHOLDER|XXXX)/i;
+
+/** `verified` is a local calendar day, which can be up to 14 hours ahead of UTC. */
+const MAX_UTC_OFFSET = 14 * 3_600_000;
 
 /** The site turns neighbouring code blocks into one tabbed widget, and the CSS
     that drives the tabs covers this many positions. */
@@ -104,15 +111,16 @@ function check(file) {
     fail(`unknown category folder "${parts[0]}". Expected one of: ${CATEGORIES.join(', ')}`);
     return;
   }
-  if (!/^[a-z0-9]+(-[a-z0-9]+)*\.md$/.test(name)) {
+  if (!FILE_NAME.test(name)) {
     fail(`file name "${name}" should be lowercase words joined by hyphens, e.g. openai-streaming.md`);
   }
 
   const raw = readFileSync(file, 'utf8');
   let data;
   let body;
+  let frontmatter;
   try {
-    ({ data, content: body } = matter(raw));
+    ({ data, content: body, matter: frontmatter } = matter(raw));
   } catch (error) {
     fail(`frontmatter will not parse: ${error.message}`);
     return;
@@ -159,9 +167,12 @@ function check(file) {
   }
 
   if (data.verified !== undefined) {
-    const date = data.verified instanceof Date ? data.verified : new Date(String(data.verified));
-    if (Number.isNaN(date.getTime())) fail(`verified "${data.verified}" is not a date (use YYYY-MM-DD)`);
-    else if (date.getTime() > Date.now() + 86_400_000) fail('verified is in the future');
+    // Read the text itself: YAML turns 2026-02-30 into 2 March without complaint.
+    const text = frontmatter.match(/^verified:\s*["']?([^"'#\n]*?)["']?\s*(#.*)?$/m)?.[1] ?? '';
+    const date = new Date(`${text}T00:00:00Z`);
+    const isDay = /^\d{4}-\d{2}-\d{2}$/.test(text) && !Number.isNaN(date.getTime()) && date.toISOString().startsWith(text);
+    if (!isDay) fail(`verified "${text}" is not a date (use YYYY-MM-DD)`);
+    else if (date.getTime() > Date.now() + MAX_UTC_OFFSET) fail('verified is in the future');
   }
 
   if (data.packages !== undefined && (!data.packages || typeof data.packages !== 'object' || Array.isArray(data.packages))) {
