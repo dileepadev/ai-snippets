@@ -5,12 +5,12 @@ product: Agent Development Kit (ADK)
 description: Plain Python functions registered as tools on an ADK agent.
 model_types: [llm]
 source: https://github.com/google/adk-python/blob/main/contributing/samples/core/quickstart/README.md
-verified: 2026-09-21
+verified: 2026-12-28
 packages:
-  python: google-adk==2.9.2
+  python: google-adk==2.17.1
 resources:
   - label: ADK documentation
-    url: https://google.github.io/adk-docs
+    url: https://adk.dev
   - label: Python repository
     url: https://github.com/google/adk-python
   - label: Samples
