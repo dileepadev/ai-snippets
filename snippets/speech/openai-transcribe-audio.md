@@ -5,10 +5,10 @@ product: Audio API
 description: Posting an audio file to the transcriptions endpoint and reading the text back.
 model_types: [speech]
 source: https://developers.openai.com/api/docs/guides/speech-to-text
-verified: 2026-09-21
+verified: 2026-12-28
 packages:
-  python: openai==3.16.2
-  typescript: openai@7.20.0
+  python: openai==3.76.1
+  typescript: openai@7.82.1
 resources:
   - label: Speech-to-text guide
     url: https://developers.openai.com/api/docs/guides/speech-to-text
@@ -37,7 +37,7 @@ transcription = client.audio.transcriptions.create(
 print(transcription.text)
 ```
 
-```javascript
+```typescript
 import fs from "fs";
 import OpenAI from "openai";
 
