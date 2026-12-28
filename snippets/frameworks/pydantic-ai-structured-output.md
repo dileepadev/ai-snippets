@@ -5,14 +5,14 @@ product: Pydantic AI
 description: Combine a function tool with a validated sentiment schema for structured agent output.
 model_types: [llm]
 source: https://github.com/pydantic/pydantic-ai/blob/main/README.md#data-extraction
-verified: 2026-09-29
-packages: {}
-package_notes: The upstream example does not pin a version. Source reviewed only; no package version or runtime test recorded.
+verified: 2026-12-28
+packages:
+  python: pydantic-ai==2.84.0
 prerequisites:
   - Install the pydantic-ai Python package and its provider dependencies.
   - Configure credentials and model access for the provider named in the example.
 expected_output: A Sentiment object with a positive, negative, or neutral label and a score between -1 and 1.
-caveat: The review tool returns a fixed demonstration review. The output comment is the source’s example result, not a guaranteed response. No runtime test or package version is recorded.
+caveat: The review tool returns a fixed demonstration review. The output comment is the source’s example result, not a guaranteed response.
 tags: [agents, tool-use, structured-output, extraction, validation]
 resources:
   - label: Documentation
@@ -37,7 +37,8 @@ class Sentiment(BaseModel):
     label: Literal['positive', 'negative', 'neutral']
     score: float = Field(ge=-1, le=1)
 
-agent = Agent('openai:gpt-5.6-sol', output_type=Sentiment)
+
+agent = Agent('openai:gpt-6.1-sol', output_type=Sentiment)
 
 
 @agent.tool
