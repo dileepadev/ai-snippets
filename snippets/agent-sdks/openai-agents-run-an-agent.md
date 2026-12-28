@@ -5,10 +5,9 @@ product: Agents SDK
 description: An agent with instructions, a function tool, and a Runner call.
 model_types: [llm]
 source: https://github.com/openai/openai-agents-python/blob/main/docs/quickstart.md
-verified: 2026-09-21
+verified: 2026-12-28
 packages:
-  python: openai-agents==0.22.3
-  typescript: "@openai/agents@0.18.0"
+  python: openai-agents==0.30.0
 resources:
   - label: Documentation
     url: https://openai.github.io/openai-agents-python
