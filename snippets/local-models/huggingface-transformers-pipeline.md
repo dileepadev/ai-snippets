@@ -5,9 +5,9 @@ product: Transformers
 description: The high-level pipeline running a chat-formatted prompt through a small local model.
 model_types: [slm, llm]
 source: https://github.com/huggingface/transformers/blob/main/docs/source/en/model_doc/smollm3.md
-verified: 2026-09-21
+verified: 2026-12-28
 packages:
-  python: transformers==5.17.0
+  python: transformers==5.27.1
 resources:
   - label: Transformers docs
     url: https://huggingface.co/docs/transformers
