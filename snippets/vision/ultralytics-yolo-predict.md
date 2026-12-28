@@ -5,9 +5,9 @@ product: YOLO
 description: A pretrained detector run over an image, from Python and from the CLI.
 model_types: [vision]
 source: https://github.com/ultralytics/ultralytics/blob/main/docs/en/tasks/detect.md
-verified: 2026-09-21
+verified: 2026-12-28
 packages:
-  python: ultralytics==8.4.157
+  python: ultralytics==8.4.263
 resources:
   - label: Documentation
     url: https://docs.ultralytics.com
@@ -23,9 +23,7 @@ expected_output: "Object-detection results from a pretrained YOLO model."
 ```python
 from ultralytics import YOLO
 
-# Load a model
-model = YOLO("yolo26n.pt")  # load an official model
-model = YOLO("path/to/best.pt")  # load a custom model
+model = YOLO("yolo26n.pt")
 
 # Predict with the model
 results = model("https://ultralytics.com/images/bus.jpg")  # predict on an image
@@ -41,6 +39,5 @@ for result in results:
 ```
 
 ```bash
-yolo detect predict model=yolo26n.pt source='https://ultralytics.com/images/bus.jpg'      # predict with official model
-yolo detect predict model=path/to/best.pt source='https://ultralytics.com/images/bus.jpg' # predict with custom model
+yolo detect predict model=yolo26n.pt source='https://ultralytics.com/images/bus.jpg'
 ```
