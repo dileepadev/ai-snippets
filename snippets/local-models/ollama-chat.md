@@ -5,9 +5,9 @@ product: Ollama Python library
 description: A chat call against a model running on localhost, and the same thing over the OpenAI-compatible endpoint.
 model_types: [slm, llm]
 source: https://github.com/ollama/ollama-python/blob/main/README.md
-verified: 2026-09-21
+verified: 2026-12-28
 packages:
-  python: ollama==0.6.2
+  python: ollama==0.6.5
 resources:
   - label: Ollama docs
     url: https://docs.ollama.com
@@ -17,7 +17,7 @@ resources:
     url: https://github.com/ollama/ollama-python
   - label: JavaScript library
     url: https://github.com/ollama/ollama-js
-prerequisites: ["Install and start Ollama on your machine.", "Pull gemma3 for the Python example and install the ollama Python package."]
+prerequisites: ["Install and start Ollama on your machine.", "Pull gemma4 for the Python example and install the ollama Python package."]
 expected_output: "The local model response is printed to the console."
 caveat: "The cURL excerpt uses the model name gpt-3.5-turbo from the source. Create that local alias or choose a model installed in Ollama before running it; this is not a hosted OpenAI request."
 tags: ["local", "inference"]
@@ -27,12 +27,15 @@ tags: ["local", "inference"]
 from ollama import chat
 from ollama import ChatResponse
 
-response: ChatResponse = chat(model='gemma3', messages=[
-  {
-    'role': 'user',
-    'content': 'Why is the sky blue?',
-  },
-])
+response: ChatResponse = chat(
+  model='gemma4',
+  messages=[
+    {
+      'role': 'user',
+      'content': 'Why is the sky blue?',
+    },
+  ],
+)
 print(response['message']['content'])
 # or access fields directly from the response object
 print(response.message.content)
