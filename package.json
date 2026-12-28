@@ -5,6 +5,9 @@
   "type": "module",
   "description": "Official code snippets for AI model APIs, agent SDKs, and frameworks, in one place.",
   "license": "MIT",
+  "engines": {
+    "node": ">=22.23.4"
+  },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/dileepadev/ai-snippets.git"
@@ -18,7 +21,7 @@
     "check": "astro check",
     "validate": "node scripts/validate-snippets.mjs",
     "new": "node scripts/new-snippet.mjs",
-    "test": "node --test --test-isolation=none tests/*.test.mjs"
+    "test": "node --test tests/*.test.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.4",
@@ -30,7 +33,7 @@
     "@astrojs/check": "^0.9.4",
     "esbuild": "^0.28.2",
     "gray-matter": "^4.0.3",
-    "happy-dom": "^20.14.5",
+    "happy-dom": "^21.0.4",
     "typescript": "^5.9.3"
   },
   "allowScripts": {
