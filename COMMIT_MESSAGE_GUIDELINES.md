@@ -43,6 +43,14 @@ The `<type>` field indicates the nature of the changes made in the commit. Use o
 | test     | Adding or modifying tests.                                                               |
 | chore    | A re-check that only updates `verified` or `packages`, dependencies, CI, or releases.    |
 
+**Breaking changes:** add `!` after the type or scope, and explain the break in a `BREAKING CHANGE:` line in the longer description. [VERSIONING.md](VERSIONING.md) says what counts as breaking here, such as a renamed category folder or a new required frontmatter field.
+
+```md
+feat(repo)!: Require a license field in frontmatter (refs #42)
+
+BREAKING CHANGE: Every snippet now needs `license`. Validation fails without it.
+```
+
 ### `<scope>`
 
 The `<scope>` is optional, but recommended. It names the part of the project the commit affects. For a snippet, use its category folder. For example:
@@ -138,7 +146,7 @@ fix(vision): Match YOLO snippet to current docs (fixes #42) (#102)
 ```
 
 ```md
-chore(model-apis): Re-check Anthropic create message snippet (refs #30) (#48)
+chore(vision): Re-check YOLO predict snippet (refs #30) (#48)
 ```
 
 ```md

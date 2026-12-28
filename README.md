@@ -23,7 +23,7 @@ It covers LLMs, SLMs, vision, speech, embeddings, and image and video generation
 - Press `/` or `Ctrl/⌘ K` to focus search. Light, dark, and system themes are supported.
 
 Source-check dates update their displayed age when a page is opened. A source check
-is not a runtime test; recorded package versions are shown separately. New entries
+is not a runtime test; recorded package versions are shown separately. Entries
 without observed version pins explicitly explain that gap.
 
 ## Why this exists
@@ -43,7 +43,7 @@ Snippets live under `snippets/`, with one folder per category.
 | Embeddings | `embeddings/` | OpenAI, Sentence Transformers |
 | Vision | `vision/` | Anthropic image input, Ultralytics YOLO |
 | Speech | `speech/` | OpenAI speech and transcription, ElevenLabs |
-| Image and video generation | `image-video/` | OpenAI image generation, Google Imagen and Veo |
+| Image and video generation | `image-video/` | OpenAI image generation, Google Nano Banana and Gemini Omni |
 | Protocols | `protocols/` | Model Context Protocol (MCP) Python and TypeScript SDKs |
 
 Each snippet lists the languages actually included in its source excerpts. That's usually Python, TypeScript, and cURL, plus C#, Java, or Go where available. Entries also link to the official docs, API reference, SDK repo, and cookbook where they exist.
@@ -104,7 +104,7 @@ Longer version, including every frontmatter field: [CONTRIBUTING.md](CONTRIBUTIN
 
 ## Running the site
 
-The site is [Astro](https://astro.build), built to static files and deployed to GitHub Pages by [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) on every push to `main`.
+The site is [Astro](https://astro.build), built to static files and deployed to GitHub Pages by [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) on every push to `main`, once validation and tests pass. You need Node.js 22.23.4 or later.
 
 ```bash
 npm install

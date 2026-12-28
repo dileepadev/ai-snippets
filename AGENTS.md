@@ -15,7 +15,7 @@ ai-snippets is a static [Astro](https://astro.build) site that collects code sni
 | `src/taxonomy.json` | The single list of categories and model types, shared by the site and the scripts |
 | `src/content.config.ts` | Frontmatter schema for the site build |
 | `src/pages/`, `src/components/`, `src/layouts/`, `src/lib/`, `src/scripts/`, `src/styles/` | Site code |
-| `scripts/validate-snippets.mjs`, `scripts/new-snippet.mjs` | Snippet validator and generator |
+| `scripts/validate-snippets.mjs`, `scripts/new-snippet.mjs`, `scripts/rules.mjs` | Snippet validator and generator, and the rules they share |
 | `tests/library.test.mjs` | Tests that run against the built site in `dist/` |
 | `.github/workflows/` | CI (`ci.yml`) and Pages deployment (`deploy.yml`) |
 
