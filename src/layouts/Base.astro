@@ -85,7 +85,7 @@ const active = (url: string) => url === '/' ? path.replace(/\/$/, '') === href('
     </header>
 
     <div class="app-frame">
-      <aside class="sidebar" id="sidebar">
+      <aside class="sidebar" id="sidebar" aria-label="Sidebar">
         <nav aria-label="Library">
           <p class="nav-label">WORKSPACE</p>
           {nav.map((item) => <a class="side-link" href={href(item.path)} aria-current={active(item.path) ? 'page' : undefined}><Icon name={item.icon} size={18} />{item.label}{item.path === '/browse' && <span class="nav-count">{snippets.length}</span>}</a>)}
@@ -102,7 +102,7 @@ const active = (url: string) => url === '/' ? path.replace(/\/$/, '') === href('
         <p class="sidebar-note"><span class="status-dot"></span> Open source. Always.</p>
       </aside>
       <div class="workspace">
-        <main id="main"><slot /></main>
+        <main id="main" tabindex="-1"><slot /></main>
     <footer class="colophon">
       <div class="shell">
         <div class="colophon__grid">
@@ -122,7 +122,7 @@ const active = (url: string) => url === '/' ? path.replace(/\/$/, '') === href('
               <li><a href={href('/browse')}>Browse every snippet</a></li>
               <li><a href={href('/providers')}>Providers</a></li>
               <li><a href={href('/contribute')}>Add or re-check a snippet</a></li>
-              <li><a href={SITE.issues} rel="noopener">Report an out-of-date snippet</a></li>
+              <li><a href={`${SITE.issues}/new?template=out-of-date.md`} rel="noopener">Report an out-of-date snippet</a></li>
             </ul>
           </div>
           <div>
@@ -144,7 +144,7 @@ const active = (url: string) => url === '/' ? path.replace(/\/$/, '') === href('
 
       </div>
     </div>
-    <div class="toast" role="status" aria-live="polite" data-toast hidden></div>
+    <div class="toast" role="status" aria-live="polite" data-toast></div>
     <script>
       import '../scripts/site';
     </script>

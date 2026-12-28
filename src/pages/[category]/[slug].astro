@@ -34,7 +34,7 @@ const next = siblings[at + 1];
 
 const packages = Object.entries(data.packages);
 const fileUrl = `${SITE.repo}/blob/main/${snippet.file}`;
-const issueUrl = `${SITE.issues}/new?title=${encodeURIComponent(`Out of date: ${data.title} (${data.provider})`)}&body=${encodeURIComponent(`Snippet: ${snippet.file}\nSource: ${data.source}\nLast checked: ${formatDate(data.verified)}\n\nWhat changed at the source:\n`)}`;
+const issueUrl = `${SITE.issues}/new?template=out-of-date.md&title=${encodeURIComponent(`Out of date: ${data.title} (${data.provider})`)}&body=${encodeURIComponent(`Snippet: ${snippet.file}\nSource: ${data.source}\nLast checked: ${formatDate(data.verified)}\n\nWhat changed at the source:\n`)}`;
 const description =
   data.description ?? `${data.title} for ${data.provider} ${data.product}, copied from the official documentation.`;
 ---
@@ -94,7 +94,7 @@ const description =
         </nav>
       </div>
 
-      <aside class="layout__aside">
+      <aside class="layout__aside" aria-label="About this snippet">
         <section class="stamp">
           <h2 class="stamp__head"><Icon name="book" size={16} /> Source & verification</h2>
           <dl class="stamp__body">
@@ -343,7 +343,7 @@ const description =
     .pager__link--next { grid-column: 1; text-align: left; }
   }
 
-  .head .eyebrow { margin-bottom: 13px; font-size: .62rem; }
+  .head .eyebrow { margin-bottom: 13px; font-size: .65rem; }
   .head h1 { font-size: clamp(1.7rem, 3vw, 2.6rem); max-width: 30ch; }
   .head__who { font-size: .88rem; margin-top: 14px; }
   .head__desc { font-size: .87rem; max-width: 74ch; }
@@ -352,13 +352,13 @@ const description =
   .context-box { background: var(--sheet); border: 1px solid var(--rule); border-radius: 10px; padding: 20px; margin-bottom: 29px; }
   .context-heading { display: flex; align-items: center; gap: 9px; color: var(--stamp); }
   .context-heading h2 { font-size: .86rem; letter-spacing: -.015em; color: var(--ink); }
-  .context-heading span { margin-left: auto; font: .5rem var(--font-mono); letter-spacing: .06em; color: var(--ink-3); }
+  .context-heading span { margin-left: auto; font: .65rem var(--font-mono); letter-spacing: .06em; color: var(--ink-3); }
   .context-box ul { padding-left: 18px; margin: 15px 0 0; color: var(--ink-2); font-size: .77rem; }
   .context-box li { padding-left: 4px; margin-bottom: 7px; }
   .context-note { border-top: 1px solid var(--rule-soft); margin-top: 15px; padding-top: 13px; color: var(--ink-2); font-size: .72rem; }
-  .code-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 15px; margin-bottom: 13px; }.code-heading h2 { font-size: .95rem; }.code-heading span { color: var(--ink-3); font-size: .63rem; }
+  .code-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 15px; margin-bottom: 13px; }.code-heading h2 { font-size: .95rem; }.code-heading span { color: var(--ink-3); font-size: .65rem; }
   .expected-output { display: flex; gap: 12px; background: var(--sheet-2); padding: 18px; border-radius: 9px; color: var(--fresh); }.expected-output h2 { color: var(--ink); font-size: .8rem; margin-bottom: 7px; }.expected-output p { color: var(--ink-2); font-size: .75rem; }
-  .stamp__head { font-family: var(--font-sans); display: flex; align-items: center; gap: 7px; font-size: .76rem; letter-spacing: 0; }.stamp__body dt { margin-top: 17px; }.stamp__body dd { font-size: .73rem; }.stamp__url { margin-top: 5px; font-size: .6rem; }.stamp__packages code { font-size: .67rem; }.verification-note { border-top: 1px solid var(--rule-soft); padding-top: 13px; margin-top: 17px; color: var(--ink-3); font-size: .65rem; }
+  .stamp__head { font-family: var(--font-sans); display: flex; align-items: center; gap: 7px; font-size: .76rem; letter-spacing: 0; }.stamp__body dt { margin-top: 17px; }.stamp__body dd { font-size: .73rem; }.stamp__url { margin-top: 5px; font-size: .65rem; }.stamp__packages code { font-size: .67rem; }.verification-note { border-top: 1px solid var(--rule-soft); padding-top: 13px; margin-top: 17px; color: var(--ink-3); font-size: .65rem; }
   .related { margin-top: 43px; border-top: 1px solid var(--rule); padding-top: 29px; }.related-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 16px; }
   @media(max-width:1180px) { .layout__aside { grid-template-columns: 1fr 1fr; }.stamp { grid-row: span 2; } }
   @media(max-width:650px) { .layout__aside, .related-grid { grid-template-columns: 1fr; }.stamp { grid-row: auto; }.code-heading { flex-wrap: wrap; gap: 6px; }.context-heading span { display: none; } }

@@ -47,6 +47,17 @@ export function languageLabel(lang: string, code?: string): string {
   return name ?? key.charAt(0).toUpperCase() + key.slice(1);
 }
 
+/** File extension for a downloaded example, keyed by the names above. */
+const EXTENSIONS: Record<string, string> = {
+  Python: 'py', TypeScript: 'ts', JavaScript: 'js', cURL: 'sh', Shell: 'sh', PowerShell: 'ps1', Go: 'go',
+  Java: 'java', 'C#': 'cs', Kotlin: 'kt', Swift: 'swift', Rust: 'rs', Ruby: 'rb', PHP: 'php', Dart: 'dart',
+  JSON: 'json', YAML: 'yaml', TOML: 'toml', HTTP: 'http', SQL: 'sql',
+};
+
+export function fileExtension(label: string): string {
+  return EXTENSIONS[label] ?? 'txt';
+}
+
 /** Order used when listing the languages a snippet covers, so lists stay comparable. */
 const RANK = ['Python', 'TypeScript', 'JavaScript', 'cURL', 'Shell', 'Go', 'Java', 'C#', 'Kotlin', 'Swift', 'Rust', 'Ruby', 'PHP'];
 
