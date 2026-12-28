@@ -2,11 +2,15 @@
 import { Code } from 'astro:components';
 import Base from '../layouts/Base.astro';
 import { CATEGORIES, MODEL_TYPES, SITE, FRESH_DAYS } from '../consts';
-import { allSnippets } from '../lib/snippets';
+import Freshness from '../components/Freshness.astro';
+import { allSnippets, formatDate } from '../lib/snippets';
 import { href } from '../lib/url';
 
 const snippets = await allSnippets();
-const due = snippets.filter((s) => s.freshness.state !== 'current');
+// Every snippet is listed, oldest check first. The page script shows the ones due
+// by the date it is opened, so the list stays right between deployments.
+const byAge = [...snippets].reverse();
+const noneDue = snippets.every((s) => s.freshness.state === 'current');
 
 const template = `---
 title: Stream a chat response
@@ -85,7 +89,7 @@ resources:
             Also in the repository at <code>snippets/_TEMPLATE.md</code>, or run{' '}
             <code>npm run new</code> to generate a file with today's date already filled in.
           </p>
-          <Code code={template} lang="markdown" themes={{ light: 'github-light', dark: 'github-dark' }} />
+          <Code code={template} lang="markdown" themes={{ light: 'github-light-default', dark: 'github-dark-default' }} />
         </section>
 
         <section>
@@ -95,21 +99,16 @@ resources:
             matches line for line, then update <code>verified</code> and <code>packages</code> and open
             a pull request. A snippet checked more than {FRESH_DAYS} days ago is flagged on its page.
           </p>
-          {
-            due.length > 0 ? (
-              <ul class="due">
-                {due.slice(0, 10).map((snippet) => (
-                  <li>
-                    <a href={snippet.url}>{snippet.data.title}</a>
-                    <span>{snippet.data.provider}</span>
-                    <span class="due__age">{snippet.freshness.phrase}</span>
-                  </li>
-                ))}
-              </ul>
-            ) : (
-              <p class="due__none">Every snippet has a source-check date within the review window. You can still help by comparing it with today’s official documentation.</p>
-            )
-          }
+          <ul class="due">
+            {byAge.map((snippet) => (
+              <li data-due={formatDate(snippet.data.verified)} hidden={snippet.freshness.state === 'current'}>
+                <a href={snippet.url}>{snippet.data.title}</a>
+                <span>{snippet.data.provider}</span>
+                <span class="due__age"><Freshness freshness={snippet.freshness} verified={snippet.data.verified} /></span>
+              </li>
+            ))}
+          </ul>
+          <p class="due__none" data-due-none hidden={!noneDue}>Every snippet has a source-check date within the review window. You can still help by comparing it with today’s official documentation.</p>
         </section>
 
         <section>
@@ -130,7 +129,7 @@ resources:
         </section>
       </div>
 
-      <aside class="layout__aside">
+      <aside class="layout__aside" aria-label="Reference">
         <section class="aside-block">
           <h2>Category folders</h2>
           <ul class="folders">
@@ -195,7 +194,7 @@ resources:
     align-items: start;
   }
   @media (max-width: 1150px) {
-    .layout { grid-template-columns: 1fr; gap: 2rem; }
+    .layout { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
   }
 
   .layout__main section { margin-bottom: 2.5rem; }

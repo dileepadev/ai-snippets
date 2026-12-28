@@ -18,7 +18,7 @@ const providers = groupByProvider(entries);
   <div class="shell category-page">
     <a class="back" href={href('/browse')}>← All snippets</a>
     <header class="category-head"><span class="category-icon"><Icon name={categoryIcons[category.id]} size={27} /></span><div><p class="eyebrow">EXPLORE THE STACK</p><h1>{category.label}</h1><p>{category.blurb}</p></div></header>
-    <div class="coverage"><strong>{entries.length} examples</strong><span>Available from {providers.map(p => p.provider).join(', ')}.</span></div>
+    <div class="coverage"><strong>{entries.length} {entries.length === 1 ? 'example' : 'examples'}</strong><span>Available from {providers.map(p => p.provider).join(', ')}.</span></div>
     <SnippetExplorer snippets={snippets} category={category.id} />
   </div>
 </Base>

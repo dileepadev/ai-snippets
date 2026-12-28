@@ -1,12 +1,15 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync, readdirSync, existsSync } from 'node:fs';
+import { readFileSync, readdirSync, existsSync, mkdtempSync, cpSync, symlinkSync, writeFileSync, rmSync } from 'node:fs';
 import { join } from 'node:path';
+import { tmpdir } from 'node:os';
+import { spawnSync } from 'node:child_process';
 import { build, transform } from 'esbuild';
 import { Window } from 'happy-dom';
 import { matchesSnippet, compareSnippets, filterKeys } from '../src/lib/filters.ts';
 import { freshnessOf } from '../src/lib/freshness.ts';
 import { readSaved } from '../src/lib/saved.ts';
+import { fileExtension } from '../src/lib/languages.ts';
 
 const root = new URL('../', import.meta.url).pathname;
 const dist = join(root, 'dist');
@@ -207,10 +210,117 @@ test('download uses the selected language extension and content', async () => {
     const click = w.HTMLAnchorElement.prototype.click;
     w.HTMLAnchorElement.prototype.click = function () { downloaded = this.download; };
     group.querySelector('[data-download]').click();
-    assert.equal(downloaded, 'openai-generate-text.js');
+    assert.equal(downloaded, 'openai-generate-text.ts');
     assert.match(await blob.text(), /import OpenAI from/);
     w.HTMLAnchorElement.prototype.click = click;
   } finally { await w.happyDOM.close(); }
+});
+
+test('shell examples download as .sh, and unknown languages as .txt', async () => {
+  assert.equal(fileExtension('Shell'), 'sh');
+  assert.equal(fileExtension('cURL'), 'sh');
+  assert.equal(fileExtension('Brainfuck'), 'txt');
+  const w = page('local-models/huggingface-transformers-pipeline');
+  try {
+    w.eval(bundles.site);
+    const button = [...w.document.querySelectorAll('.codegroup')].find(g => g.querySelector('[data-language="Shell"]')).querySelector('[data-download]');
+    let downloaded;
+    w.URL.createObjectURL = () => 'blob:test';
+    w.URL.revokeObjectURL = () => {};
+    w.HTMLAnchorElement.prototype.click = function () { downloaded = this.download; };
+    button.click();
+    assert.equal(downloaded, 'huggingface-transformers-pipeline.sh');
+  } finally { await w.happyDOM.close(); }
+});
+test('messages reach a live region that never leaves the page', async () => {
+  const w = page();
+  try {
+    load(w);
+    const toast = w.document.querySelector('[data-toast]');
+    assert.equal(toast.hidden, false);
+    assert.equal(toast.getAttribute('role'), 'status');
+    w.document.querySelector('[data-save]').click();
+    assert.equal(toast.classList.contains('is-visible'), true);
+    assert.match(toast.textContent, /Saved to your library/);
+  } finally { await w.happyDOM.close(); }
+});
+test('a save button is named by the words it shows, saved or not', async () => {
+  const w = page('model-apis/openai-generate-text');
+  try {
+    load(w);
+    const button = w.document.querySelector('.save-button--full');
+    for (const [shown, pressed] of [['Save snippet', 'false'], ['Saved', 'true']]) {
+      assert.equal(button.textContent.trim(), shown);
+      assert.ok(button.getAttribute('aria-label').startsWith(shown));
+      assert.equal(button.getAttribute('aria-pressed'), pressed);
+      button.click();
+    }
+  } finally { await w.happyDOM.close(); }
+});
+test('Escape returns focus from the open menu to its button', async () => {
+  const w = page();
+  try {
+    load(w);
+    const button = w.document.querySelector('[data-menu]');
+    button.click();
+    w.document.querySelector('.sidebar a').focus();
+    w.document.dispatchEvent(new w.KeyboardEvent('keydown', { key: 'Escape' }));
+    assert.equal(w.document.activeElement, button);
+  } finally { await w.happyDOM.close(); }
+});
+test('the contribute page lists overdue snippets by the date it is opened', async () => {
+  const w = page('contribute');
+  try {
+    const items = [...w.document.querySelectorAll('[data-due]')];
+    assert.equal(items.length, snippets.length);
+    items.forEach(item => { item.dataset.due = new Date().toISOString().slice(0, 10); });
+    items[0].dataset.due = '2020-01-01';
+    w.eval(bundles.site);
+    assert.deepEqual(items.filter(item => !item.hidden), [items[0]]);
+    assert.equal(w.document.querySelector('[data-due-none]').hidden, true);
+    items[0].dataset.due = items[1].dataset.due;
+    w.document.dispatchEvent(new w.Event('visibilitychange'));
+    assert.ok(items.every(item => item.hidden));
+    assert.equal(w.document.querySelector('[data-due-none]').hidden, false);
+  } finally { await w.happyDOM.close(); }
+});
+
+// The scripts run on a throwaway copy, so a failure cannot leave files in snippets/.
+function sandbox() {
+  const dir = mkdtempSync(join(tmpdir(), 'ai-snippets-'));
+  for (const path of ['scripts', 'snippets/_TEMPLATE.md', 'snippets/model-apis', 'src/taxonomy.json', 'package.json']) cpSync(join(root, path), join(dir, path), { recursive: true });
+  symlinkSync(join(root, 'node_modules'), join(dir, 'node_modules'));
+  const run = (script, ...args) => spawnSync(process.execPath, [join(dir, 'scripts', script), ...args], { encoding: 'utf8' });
+  return { dir, run, done: () => rmSync(dir, { recursive: true, force: true }) };
+}
+test('the generator writes a dated file and refuses names that are not file names', () => {
+  const { dir, run, done } = sandbox();
+  try {
+    for (const name of ['../../outside', '../speech/x', 'Not-Lowercase', 'a b', '-x']) {
+      assert.equal(run('new-snippet.mjs', 'model-apis', name).status, 1, name);
+    }
+    assert.equal(existsSync(join(dir, 'outside.md')), false);
+    assert.equal(run('new-snippet.mjs', 'model-apis', 'example-hello').status, 0);
+    assert.match(readFileSync(join(dir, 'snippets/model-apis/example-hello.md'), 'utf8'), new RegExp(`^verified: ${new Date().toISOString().slice(0, 10)}`, 'm'));
+    assert.equal(run('new-snippet.mjs', 'model-apis', 'example-hello').status, 1);
+  } finally { done(); }
+});
+test('the validator rejects impossible or future dates and real-looking keys', () => {
+  const { dir, run, done } = sandbox();
+  try {
+    assert.equal(run('validate-snippets.mjs').status, 0);
+    const file = join(dir, 'snippets/model-apis/cohere-chat.md');
+    const good = readFileSync(file, 'utf8');
+    const check = text => { writeFileSync(file, text); return run('validate-snippets.mjs').stderr; };
+    const dated = value => check(good.replace(/^verified: .*$/m, `verified: ${value}`));
+    assert.match(dated('2026-02-30'), /is not a date/);
+    assert.match(dated('09/21/2026'), /is not a date/);
+    assert.match(dated(new Date(Date.now() + 2 * 86_400_000).toISOString().slice(0, 10)), /in the future/);
+    assert.equal(dated('"2026-09-21" # quoted'), '');
+    // Assembled here so that no key-shaped text is committed.
+    for (const key of [`sk-proj-${'a1B2'.repeat(8)}`, `sk-${'my7Q'.repeat(8)}`]) assert.match(check(`${good}\n${key}\n`), /real API key/);
+    assert.equal(check(`${good}\nsk-YOUR${'X'.repeat(24)}\n`), '');
+  } finally { done(); }
 });
 
 test('theme cycles and remains usable when persistent storage is blocked', async () => {

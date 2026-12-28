@@ -20,11 +20,12 @@ const providers = groupByProvider(snippets);
     </div>
     <details class="more-filters"><summary>More filters <span>Model type & source check</span></summary><div class="filter-controls"><div class="filter-field"><label for="f-type">Model type</label><select class="control-select" id="f-type" name="modelType" data-filter="modelType"><option value="">All model types</option>{MODEL_TYPES.map(t => <option value={t}>{MODEL_TYPE_LABELS[t]}</option>)}</select></div><div class="filter-field"><label for="f-freshness">Source check</label><select class="control-select" id="f-freshness" name="freshness" data-filter="freshness"><option value="">Any date</option><option value="current">Within 120 days</option><option value="due">Due for a re-check</option></select></div></div></details>
   </form>
-  <div class="active-filters" data-active-filters aria-label="Active filters"></div>
+  <div class="active-filters" data-active-filters role="group" aria-label="Active filters"></div>
   <div class="results-bar"><p data-count role="status" aria-live="polite">{snippets.length} snippets</p><div><label for="f-sort">Sort by</label><select class="control-select" id="f-sort" data-filter="sort"><option value="">Recently checked</option><option value="title">Title A–Z</option><option value="provider">Provider A–Z</option></select></div></div>
   <noscript><p class="noscript-note">Enable JavaScript to search, filter, and save snippets. All examples are available below.</p></noscript>
+  <h2 class="visually-hidden">Snippets</h2>
   <div class="explorer-grid" data-rows>{snippets.map(snippet => <SnippetRow snippet={snippet} showCategory />)}</div>
-  <div class="empty-state" data-empty hidden><span class="empty-icon"><Icon name="search" size={28} /></span><h2 data-empty-title>No snippets found</h2><p data-empty-description>Try a broader search or remove a filter to see more examples.</p><button class="button button--quiet" data-clear-all type="button">Clear all filters</button><a href={`${SITE.issues}/new`}>Request an example <Icon name="external" size={12} /></a></div>
+  <div class="empty-state" data-empty hidden><span class="empty-icon"><Icon name="search" size={28} /></span><h2 data-empty-title>No snippets found</h2><p data-empty-description>Try a broader search or remove a filter to see more examples.</p><button class="button button--quiet" data-clear-all type="button">Clear all filters</button><a href={`${SITE.issues}/new?template=missing-snippet.md`}>Request an example <Icon name="external" size={12} /></a></div>
 </div>
 <script>
   import '../scripts/explorer';
@@ -32,7 +33,7 @@ const providers = groupByProvider(snippets);
 <style>
   .filters { border: 1px solid var(--rule); border-radius: 11px; background: var(--sheet); overflow: hidden; }
   .search-field { display: flex; align-items: center; gap: 13px; padding: 15px 20px; color: var(--ink-3); border-bottom: 1px solid var(--rule-soft); }
-  .search-field:focus-within { box-shadow: inset 3px 0 var(--stamp); }
+  .search-field:focus-within { box-shadow: inset 3px 0 var(--stamp); outline: 2px solid transparent; outline-offset: -2px; }
   .search-field input { flex: 1; min-width: 0; height: 30px; background: none; border: 0; outline: 0; color: var(--ink); font-size: .87rem; }
   .search-field input::placeholder { color: var(--ink-3); }
   .filter-controls { display: flex; gap: 15px; flex-wrap: wrap; padding: 17px 20px; align-items: end; }
@@ -40,7 +41,7 @@ const providers = groupByProvider(snippets);
   .filter-field label { font-size: .65rem; color: var(--ink-3); }
   .saved-filter { display: flex; align-items: center; gap: 6px; min-height: 37px; font-size: .72rem; color: var(--ink-2); cursor: pointer; }.saved-filter input { accent-color: var(--stamp); }
   .clear-filter { color: var(--ink-2); }
-  .more-filters { border-top: 1px solid var(--rule-soft); }.more-filters summary { padding: 10px 20px; font-size: .69rem; color: var(--ink-2); cursor: pointer; }.more-filters summary span { color: var(--ink-3); margin-left: 9px; font-size: .62rem; }.more-filters .filter-controls { padding-top: 6px; max-width: 550px; }
+  .more-filters { border-top: 1px solid var(--rule-soft); }.more-filters summary { padding: 10px 20px; font-size: .69rem; color: var(--ink-2); cursor: pointer; }.more-filters summary span { color: var(--ink-3); margin-left: 9px; font-size: .65rem; }.more-filters .filter-controls { padding-top: 6px; max-width: 550px; }
   .results-bar { display: flex; gap: 10px; align-items: center; justify-content: space-between; margin: 24px 0 18px; font-size: .74rem; color: var(--ink-2); }.results-bar p { margin: 0; }.results-bar > div { display: flex; gap: 10px; align-items: center; }.results-bar label { font-size: .65rem; color: var(--ink-3); }.results-bar .control-select { width: auto; min-width: 175px; min-height: 36px; border-radius: 7px; font-size: .72rem; }
   .explorer-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 16px; }
   .active-filters { display: flex; gap: 8px; flex-wrap: wrap; }.active-filters:not(:empty) { margin-top: 17px; }.active-filters :global(button) { border: 1px solid var(--rule); border-radius: 5px; background: var(--stamp-soft); color: var(--stamp); font-size: .65rem; padding: 5px 9px; }
