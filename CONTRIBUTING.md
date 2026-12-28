@@ -59,7 +59,7 @@ Setup notes and expected results are editorial context, separate from the offici
 
 ## Changing the site
 
-The site is [Astro](https://astro.build), with code in `src/` and helper scripts in `scripts/`.
+The site is [Astro](https://astro.build), with code in `src/` and helper scripts in `scripts/`. You need Node.js 22.23.4 or later.
 
 ```bash
 npm install
