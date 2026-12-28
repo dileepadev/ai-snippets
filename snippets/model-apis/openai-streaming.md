@@ -5,10 +5,10 @@ product: Responses API
 description: Server-sent events from the Responses API, iterated as they arrive.
 model_types: [llm]
 source: https://developers.openai.com/api/docs/quickstart
-verified: 2026-09-21
+verified: 2026-12-28
 packages:
-  python: openai==3.16.2
-  typescript: openai@7.20.0
+  python: openai==3.76.1
+  typescript: openai@7.82.1
 resources:
   - label: API reference
     url: https://developers.openai.com/api/reference
@@ -28,7 +28,7 @@ from openai import OpenAI
 client = OpenAI()
 
 stream = client.responses.create(
-    model="gpt-5.6",
+    model="gpt-6.3-astra",
     input=[
         {
             "role": "user",
@@ -42,12 +42,12 @@ for event in stream:
     print(event)
 ```
 
-```javascript
+```typescript
 import { OpenAI } from "openai";
 const client = new OpenAI();
 
 const stream = await client.responses.create({
-  model: "gpt-5.6",
+  model: "gpt-6.3-astra",
   input: [
     {
       role: "user",
@@ -76,7 +76,7 @@ import (
 func main() {
 	client := openai.NewClient()
 	stream := client.Responses.NewStreaming(context.Background(), responses.ResponseNewParams{
-		Model: "gpt-5.6",
+		Model: "gpt-6.3-astra",
 		Input: responses.ResponseNewParamsInputUnion{OfString: openai.String("Say 'double bubble bath' ten times fast.")},
 	})
 	for stream.Next() {
@@ -97,7 +97,7 @@ import com.openai.models.responses.ResponseStreamEvent;
 
 ResponseCreateParams params =
     ResponseCreateParams.builder()
-        .model("gpt-5.6")
+        .model("gpt-6.3-astra")
         .input("Say 'double bubble bath' ten times fast.")
         .build();
 
@@ -113,8 +113,8 @@ using OpenAI.Responses;
 string key = Environment.GetEnvironmentVariable("OPENAI_API_KEY")!;
 ResponsesClient client = new(key);
 
-var responses = client.CreateResponseStreamingAsync(
-    "gpt-5.6",
+await using var responses = await client.CreateResponseStreamingAsync(
+    "gpt-6.3-astra",
     "Say 'double bubble bath' ten times fast."
 );
 

@@ -5,14 +5,13 @@ product: Groq Python SDK
 description: Send a message to a hosted open-weight model and read the generated text.
 model_types: [llm]
 source: https://github.com/groq/groq-python/blob/main/README.md#usage
-verified: 2026-09-29
-packages: {}
-package_notes: The upstream example does not pin a version. Source reviewed only; no package version or runtime test recorded.
+verified: 2026-12-28
+packages:
+  python: groq==1.7.0
 prerequisites:
   - Install the groq Python package in Python 3.10 or later.
   - Set GROQ_API_KEY and confirm access to the model named in the example.
 expected_output: The assistant response is printed from the first completion choice.
-caveat: Reviewed against the official README; not executed here and no package version has been recorded.
 tags: [chat, text-generation, open-weights]
 resources:
   - label: API documentation
