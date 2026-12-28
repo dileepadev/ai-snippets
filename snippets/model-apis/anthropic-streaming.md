@@ -5,13 +5,13 @@ product: Messages API
 description: The streaming helper the docs recommend for requests long enough to hit a timeout.
 model_types: [llm]
 source: https://platform.claude.com/docs/en/api/errors
-verified: 2026-09-21
+verified: 2026-12-28
 packages:
-  python: anthropic==1.7.0
-  typescript: "@anthropic-ai/sdk@0.127.0"
+  python: anthropic==2.25.0
+  typescript: "@anthropic-ai/sdk@1.25.0"
 resources:
   - label: Streaming Messages
-    url: https://platform.claude.com/docs/en/api/messages-streaming
+    url: https://platform.claude.com/docs/en/build-with-claude/streaming
   - label: Python SDK
     url: https://github.com/anthropics/anthropic-sdk-python
   - label: TypeScript SDK
@@ -105,10 +105,10 @@ void main() {
 
     Message message = accumulator.message();
     message.content().stream()
-            .filter(ContentBlock::isText)
-            .findFirst()
-            .flatMap(ContentBlock::text)
-            .ifPresent(textBlock -> IO.println(textBlock.text()));
+        .filter(ContentBlock::isText)
+        .findFirst()
+        .flatMap(ContentBlock::text)
+        .ifPresent(textBlock -> IO.println(textBlock.text()));
 }
 ```
 
@@ -119,7 +119,7 @@ var parameters = new MessageCreateParams
 {
     Model = Model.ClaudeSonnet5,
     MaxTokens = 128000,
-    Messages = [new() { Role = Role.User, Content = "Write a detailed analysis..." }]
+    Messages = [new UserMessageParam { Content = "Write a detailed analysis..." }]
 };
 
 var message = await client.Messages.CreateStreaming(parameters).Aggregate();
