@@ -10,7 +10,7 @@ Planned work for upcoming releases. The list is not exhaustive and is not in pri
 
 ## Site
 
-- Test with a screen reader, and in Firefox and Safari. Accessibility has been checked in a Chromium browser only.
+- Test with a screen reader, and in Safari. Accessibility has been checked in Chromium and Firefox only.
 - Update Astro when a release picks up fixed versions of the `svgo` dependencies that `npm audit` reports.
 
 ## Suggest something
