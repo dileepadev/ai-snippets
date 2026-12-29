@@ -6,6 +6,10 @@ Sections: **Added**, **Changed**, **Fixed**, **Removed**. See [VERSIONING.md](VE
 
 ## [Unreleased]
 
+- Nothing recorded yet.
+
+## [0.1.0] - 2026-12-31
+
 ### Added
 
 **Site**
@@ -30,4 +34,5 @@ Sections: **Added**, **Changed**, **Fixed**, **Removed**. See [VERSIONING.md](VE
 - GitHub Actions that check every pull request, and check the site again before publishing it to GitHub Pages.
 - Contributing, security, versioning, and conduct documents, with issue and pull request templates.
 
-[Unreleased]: https://github.com/dileepadev/ai-snippets/commits/main
+[Unreleased]: https://github.com/dileepadev/ai-snippets/compare/v0.1.0...main
+[0.1.0]: https://github.com/dileepadev/ai-snippets/releases/tag/v0.1.0
