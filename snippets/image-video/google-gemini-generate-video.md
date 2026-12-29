@@ -5,7 +5,7 @@ product: Gemini Omni (Gemini API)
 description: A short clip with audio from a text prompt through the Interactions API, saved as an MP4.
 model_types: [video]
 source: https://aistudio.google.com/docs/omni#text-to-video-generation
-verified: 2026-12-28
+verified: 2026-12-29
 packages:
   python: google-genai==3.12.0
   typescript: "@google/genai@3.12.0"

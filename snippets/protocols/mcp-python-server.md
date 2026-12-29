@@ -5,7 +5,7 @@ product: Python SDK
 description: A server with a resource template, a tool that notifies subscribers, and a tool registered at runtime.
 model_types: [llm]
 source: https://github.com/modelcontextprotocol/python-sdk/blob/main/examples/stories/subscriptions/server.py
-verified: 2026-12-28
+verified: 2026-12-29
 packages:
   python: mcp==2.4.1
 resources:

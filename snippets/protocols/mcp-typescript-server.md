@@ -5,7 +5,7 @@ product: TypeScript SDK
 description: A server that registers one tool with a Zod input schema and speaks over stdio.
 model_types: [llm]
 source: https://github.com/modelcontextprotocol/typescript-sdk/blob/main/README.md
-verified: 2026-12-28
+verified: 2026-12-29
 packages:
   typescript: "@modelcontextprotocol/server@2.6.0"
 resources:

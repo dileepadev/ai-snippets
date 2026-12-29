@@ -5,7 +5,7 @@ product: Messages API
 description: The streaming helper the docs recommend for requests long enough to hit a timeout.
 model_types: [llm]
 source: https://platform.claude.com/docs/en/api/errors
-verified: 2026-12-28
+verified: 2026-12-29
 packages:
   python: anthropic==2.25.0
   typescript: "@anthropic-ai/sdk@1.25.0"

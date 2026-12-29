@@ -5,7 +5,7 @@ product: Nano Banana (Gemini API)
 description: One image from a text prompt through the Interactions API, decoded from base64 and saved to a file.
 model_types: [image]
 source: https://aistudio.google.com/docs/image-generation#image-generation-text-to-image
-verified: 2026-12-28
+verified: 2026-12-29
 packages:
   python: google-genai==3.12.0
   typescript: "@google/genai@3.12.0"

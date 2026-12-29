@@ -5,7 +5,7 @@ product: Cohere Python SDK
 description: Consume chat stream events and print only the text deltas as they arrive.
 model_types: [llm]
 source: https://github.com/cohere-ai/cohere-python/blob/main/README.md#streaming
-verified: 2026-12-28
+verified: 2026-12-29
 packages:
   python: cohere==7.4.0
 prerequisites:

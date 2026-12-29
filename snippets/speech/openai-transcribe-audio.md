@@ -5,7 +5,7 @@ product: Audio API
 description: Posting an audio file to the transcriptions endpoint and reading the text back.
 model_types: [speech]
 source: https://developers.openai.com/api/docs/guides/speech-to-text
-verified: 2026-12-28
+verified: 2026-12-29
 packages:
   python: openai==3.76.1
   typescript: openai@7.82.1
