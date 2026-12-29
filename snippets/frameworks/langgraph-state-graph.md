@@ -5,7 +5,7 @@ product: LangGraph
 description: Nodes, edges, and a compiled graph that carries a message list as state.
 model_types: [llm]
 source: https://docs.langchain.com/oss/python/langgraph/overview
-verified: 2026-12-28
+verified: 2026-12-29
 packages:
   python: langgraph==1.3.6
 resources:

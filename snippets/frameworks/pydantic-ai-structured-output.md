@@ -5,7 +5,7 @@ product: Pydantic AI
 description: Combine a function tool with a validated sentiment schema for structured agent output.
 model_types: [llm]
 source: https://github.com/pydantic/pydantic-ai/blob/main/README.md#data-extraction
-verified: 2026-12-28
+verified: 2026-12-29
 packages:
   python: pydantic-ai==2.84.0
 prerequisites:

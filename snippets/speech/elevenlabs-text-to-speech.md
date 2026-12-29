@@ -5,7 +5,7 @@ product: Text to Speech API
 description: Converting a line of text with a named voice, then playing it.
 model_types: [speech]
 source: https://elevenlabs.io/docs/eleven-api/quickstart
-verified: 2026-12-28
+verified: 2026-12-29
 packages:
   python: elevenlabs==2.86.0
   typescript: "@elevenlabs/elevenlabs-js@2.86.0"

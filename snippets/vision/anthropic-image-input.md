@@ -5,7 +5,7 @@ product: Messages API
 description: An image block from a public URL, alongside the text question about it.
 model_types: [vision, llm]
 source: https://platform.claude.com/docs/en/build-with-claude/vision
-verified: 2026-12-28
+verified: 2026-12-29
 packages:
   python: anthropic==2.25.0
   typescript: "@anthropic-ai/sdk@1.25.0"

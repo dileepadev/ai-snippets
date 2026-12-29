@@ -5,7 +5,7 @@ product: LlamaIndex (Python)
 description: Read a directory, build an in-memory vector index, and ask a question about its contents.
 model_types: [llm, embeddings]
 source: https://github.com/run-llama/llama_index/blob/main/README.md#-example-usage
-verified: 2026-12-28
+verified: 2026-12-29
 packages:
   python: llama-index==0.14.26
 resources:

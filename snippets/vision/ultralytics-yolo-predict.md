@@ -5,7 +5,7 @@ product: YOLO
 description: A pretrained detector run over an image, from Python and from the CLI.
 model_types: [vision]
 source: https://github.com/ultralytics/ultralytics/blob/main/docs/en/tasks/detect.md
-verified: 2026-12-28
+verified: 2026-12-29
 packages:
   python: ultralytics==8.4.263
 resources:

@@ -5,7 +5,7 @@ product: Responses API
 description: Server-sent events from the Responses API, iterated as they arrive.
 model_types: [llm]
 source: https://developers.openai.com/api/docs/quickstart
-verified: 2026-12-28
+verified: 2026-12-29
 packages:
   python: openai==3.76.1
   typescript: openai@7.82.1

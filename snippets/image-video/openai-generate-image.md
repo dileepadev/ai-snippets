@@ -5,7 +5,7 @@ product: Images API
 description: The images endpoint returning base64, decoded and written to a PNG.
 model_types: [image]
 source: https://developers.openai.com/api/docs/guides/image-generation
-verified: 2026-12-28
+verified: 2026-12-29
 packages:
   python: openai==3.76.1
   typescript: openai@7.82.1

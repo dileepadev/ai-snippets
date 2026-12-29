@@ -5,7 +5,7 @@ product: Cohere Python SDK
 description: Create a message with ClientV2 and inspect the complete response object.
 model_types: [llm]
 source: https://github.com/cohere-ai/cohere-python/blob/main/README.md#usage
-verified: 2026-12-28
+verified: 2026-12-29
 packages:
   python: cohere==7.4.0
 prerequisites:

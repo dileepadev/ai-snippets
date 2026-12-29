@@ -5,7 +5,7 @@ product: Embeddings API
 description: A single embeddings call, in every language the guide shows.
 model_types: [embeddings]
 source: https://developers.openai.com/api/docs/guides/embeddings
-verified: 2026-12-28
+verified: 2026-12-29
 packages:
   python: openai==3.76.1
   typescript: openai@7.82.1

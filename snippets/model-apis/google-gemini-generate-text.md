@@ -5,7 +5,7 @@ product: Gemini API
 description: A single text-generation call through the Interactions API, using the Google Gen AI SDKs or REST.
 model_types: [llm]
 source: https://aistudio.google.com/docs/text-generation
-verified: 2026-12-28
+verified: 2026-12-29
 packages:
   python: google-genai==3.12.0
   typescript: "@google/genai@3.12.0"

@@ -5,7 +5,7 @@ product: vLLM
 description: The LLM class generating completions for a list of prompts, with no server involved.
 model_types: [llm, slm]
 source: https://docs.vllm.ai/en/stable/examples/basic/offline_inference
-verified: 2026-12-28
+verified: 2026-12-29
 packages:
   python: vllm==0.36.0
 resources:

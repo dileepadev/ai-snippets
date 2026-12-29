@@ -5,7 +5,7 @@ product: Mistral Python SDK
 description: Use a context-managed SDK client to request a text response from Mistral.
 model_types: [llm]
 source: https://github.com/mistralai/client-python/blob/main/README.md#create-chat-completions
-verified: 2026-12-28
+verified: 2026-12-29
 packages:
   python: mistralai==3.14.0
 prerequisites:

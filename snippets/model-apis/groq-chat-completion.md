@@ -5,7 +5,7 @@ product: Groq Python SDK
 description: Send a message to a hosted open-weight model and read the generated text.
 model_types: [llm]
 source: https://github.com/groq/groq-python/blob/main/README.md#usage
-verified: 2026-12-28
+verified: 2026-12-29
 packages:
   python: groq==1.7.0
 prerequisites:

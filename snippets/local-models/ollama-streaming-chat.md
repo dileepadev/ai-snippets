@@ -5,7 +5,7 @@ product: Ollama Python library
 description: Iterating chunks as the local model produces them, with the synchronous and the async client.
 model_types: [slm, llm]
 source: https://github.com/ollama/ollama-python/blob/main/README.md#streaming-responses
-verified: 2026-12-28
+verified: 2026-12-29
 packages:
   python: ollama==0.6.5
 resources:

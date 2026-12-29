@@ -5,7 +5,7 @@ product: Messages API
 description: The first call from the Claude get-started guide, reading the text blocks off the response.
 model_types: [llm]
 source: https://platform.claude.com/docs/en/get-started
-verified: 2026-12-28
+verified: 2026-12-29
 packages:
   python: anthropic==2.25.0
   typescript: "@anthropic-ai/sdk@1.25.0"

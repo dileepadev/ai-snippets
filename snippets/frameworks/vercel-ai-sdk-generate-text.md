@@ -5,7 +5,7 @@ product: AI SDK
 description: generateText for a single response, streamText for token-by-token output.
 model_types: [llm]
 source: https://ai-sdk.dev/resources/recipes/node/generate-text
-verified: 2026-12-28
+verified: 2026-12-29
 packages:
   typescript: ai@7.1.21
 resources:

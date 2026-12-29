@@ -5,7 +5,7 @@ product: Responses API
 description: The smallest complete call to the Responses API, in every language the docs show.
 model_types: [llm]
 source: https://developers.openai.com/api/docs/guides/prompt-engineering
-verified: 2026-12-28
+verified: 2026-12-29
 packages:
   python: openai==3.76.1
   typescript: openai@7.82.1

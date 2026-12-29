@@ -5,7 +5,7 @@ product: Audio API
 description: The speech endpoint writing an audio file from a line of text, with instructions for the tone.
 model_types: [speech]
 source: https://developers.openai.com/api/docs/guides/text-to-speech#quickstart
-verified: 2026-12-28
+verified: 2026-12-29
 packages:
   python: openai==3.76.1
   typescript: openai@7.82.1

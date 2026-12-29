@@ -5,7 +5,7 @@ product: Claude Agent SDK
 description: The query entry point that drives the agent loop, with read tools pre-approved and file edits accepted automatically.
 model_types: [llm]
 source: https://code.claude.com/docs/en/agent-sdk/quickstart#build-an-agent-that-finds-and-fixes-bugs
-verified: 2026-12-28
+verified: 2026-12-29
 packages:
   python: claude-agent-sdk==0.2.205
   typescript: "@anthropic-ai/claude-agent-sdk@0.3.358"
