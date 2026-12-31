@@ -1,16 +1,23 @@
 # Changelog
 
-Notable changes to the site, tooling, and library coverage are recorded here, in the [Keep a Changelog](https://keepachangelog.com/) style. Individual snippet additions and re-checks are in the git history and in each snippet's `verified` date.
+All notable changes to this project are documented in this file.
 
-Sections: **Added**, **Changed**, **Fixed**, **Removed**. See [VERSIONING.md](VERSIONING.md) for how versions are chosen.
+Changes are organized into the following categories:
+
+- **Added:** New features or functionality introduced to the project.
+- **Changed:** Modifications to existing functionality that do not add new features.
+- **Fixed:** Bug fixes that resolve issues or correct unintended behavior.
+- **Removed:** Features or components that have been removed from the project.
+
+Individual snippet additions and re-checks are in the git history and in each snippet's `verified` date. See [VERSIONING.md](VERSIONING.md) for how versions are chosen.
 
 ## [Unreleased]
 
-- Nothing recorded yet.
+- Changes for the next release are available in development branches.
 
-## [0.1.0] - 2026-12-31
+## [v0.1.0] - 2026-12-31
 
-### Added
+### Added - v0.1.0
 
 **Site**
 
@@ -34,5 +41,11 @@ Sections: **Added**, **Changed**, **Fixed**, **Removed**. See [VERSIONING.md](VE
 - GitHub Actions that check every pull request, and check the site again before publishing it to GitHub Pages.
 - Contributing, security, versioning, and conduct documents, with issue and pull request templates.
 
-[Unreleased]: https://github.com/dileepadev/ai-snippets/compare/v0.1.0...main
-[0.1.0]: https://github.com/dileepadev/ai-snippets/releases/tag/v0.1.0
+<!-- e.g., -->
+<!-- Unreleased -->
+<!-- v2.0.0 -->
+<!-- v0.1.0 -->
+<!-- v0.0.1 -->
+
+[Unreleased]: https://github.com/dileepadev/ai-snippets/branches
+[v0.1.0]: https://github.com/dileepadev/ai-snippets/releases/tag/v0.1.0
